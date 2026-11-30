@@ -19,6 +19,7 @@ var camera := Camera3D.new()
 var _clock := 0.0
 var food_object := MeshInstance3D.new()
 var point_label := Label.new()
+var gameover_label := Label.new()
 
 
 func _ready() -> void:
@@ -27,6 +28,7 @@ func _ready() -> void:
 	_draw_dragon()
 	_draw_food()
 	_draw_food_dis()
+	instantiate_lose_screen()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -45,6 +47,8 @@ func _process(delta: float) -> void:
 		_draw_food()
 		print("food dot position is: x: " + str(session.food.position.x) + ", y: " + str(session.food.position.y));
 		print("snake position is: x: " + str(session.dragon.body[0].x) + ", y: " + str(session.dragon.body[0].y))
+		if(session.dragon.lost):
+			draw_lose_screen()
 	_follow(delta)
 
 
@@ -105,3 +109,14 @@ func _draw_food_dis() -> void:
 	point_label.position = Vector2(16, 12)
 	point_label.add_theme_font_size_override("font_size", 22)
 	point_label.add_theme_constant_override("outline_size", 8)
+
+func draw_lose_screen() -> void:
+	gameover_label.text = "GAME OVER: You Lost :3"
+
+func instantiate_lose_screen() -> void:
+	var hud := CanvasLayer.new()
+	add_child(hud)
+	hud.add_child(gameover_label)
+	gameover_label.position = Vector2(150, 100)
+	gameover_label.add_theme_font_size_override("font_size", 64)
+	gameover_label.add_theme_constant_override("outline_size", 20)

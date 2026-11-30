@@ -8,6 +8,7 @@ var size: Vector2i
 var body: Array[Vector2i] = []  # head first
 var heading := Vector2i.RIGHT
 var _turns: Array[Vector2i] = []  # turns wait here until the next tick (Command)
+var lost = false;
 
 
 func _init(grid_size: Vector2i, length := 4) -> void:
@@ -32,6 +33,16 @@ func turn(direction: Vector2i) -> void:
 func tick() -> void:
 	if not _turns.is_empty():
 		heading = _turns.pop_front()
-	var head := body[0] + heading
-	body.push_front(Vector2i(posmod(head.x, size.x), posmod(head.y, size.y)))
-	body.pop_back()
+	##if you run into a body part the game is lost
+	for bodypart in body:
+		if bodypart == body[0] + heading:
+			print("game lost!");
+			lost = true
+	##if you run into an edge the game is lost
+	if (body[0] + heading).x == 0 || (body[0] + heading).y == 0 || (body[0] + heading).x == size.x-1 || (body[0] + heading).x == size.y -1:
+		print("game lost!");
+		lost = true
+	if(lost == false):
+		var head := body[0] + heading
+		body.push_front(Vector2i(posmod(head.x, size.x), posmod(head.y, size.y)))
+		body.pop_back()
