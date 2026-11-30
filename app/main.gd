@@ -17,12 +17,16 @@ var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var _clock := 0.0
+var food_object := MeshInstance3D.new()
+var point_label := Label.new()
 
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
 	_build_stage()
 	_draw_dragon()
+	_draw_food()
+	_draw_food_dis()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -39,6 +43,8 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_food()
+		print("food dot position is: x: " + str(session.food.position.x) + ", y: " + str(session.food.position.y));
+		print("snake position is: x: " + str(session.dragon.body[0].x) + ", y: " + str(session.dragon.body[0].y))
 	_follow(delta)
 
 
@@ -74,10 +80,28 @@ func _draw_dragon() -> void:
 		segment.rotation.y = placed[i][1] * PI / 2
 
 func _draw_food() -> void:
-	var food = MeshInstance3D.new();
-	food.mesh = meshes["food"]
-	food.position = _center(session.food.position);
+	var cell  := session.food.position
+	food_object.visible = not session.board.is_solid(cell)
+	food_object.position = _center(cell) + Vector3.UP * 0.35
+	point_label.text = "Score: %d" % session.score
 
 
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
+
+func _draw_food_dis() -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.6, 0.2, 0.4)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("ff7855")
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mesh.material = material
+	food_object.mesh = mesh
+	add_child(food_object)
+
+	var hud := CanvasLayer.new()
+	add_child(hud)
+	hud.add_child(point_label)
+	point_label.position = Vector2(16, 12)
+	point_label.add_theme_font_size_override("font_size", 22)
+	point_label.add_theme_constant_override("outline_size", 8)
