@@ -89,8 +89,8 @@ def srgb(hex_code):
 def make_materials():
     """One material per voxel character. Runs after reset_scene(), which would erase them."""
     PALETTE.update({
-        "#": pbr_material("Scales", "#7B8080", metallic=0.2, roughness=0.45),
-        "*": pbr_material("Gold", "#61099C", metallic=1.0, roughness=0.3),
+        "#": pbr_material("Scales", "#FCFCFC", metallic=0.9, roughness=0.1),
+        "*": pbr_material("Gold", "#670992", metallic=0.2, roughness=0.45),
         "e": pbr_material("Eye", "#0077ff", emission="#0077ff", strength=4.0),
         "o": pbr_material("Ember", "#670992", emission="#670992", strength=3.0),
         "s": pbr_material("Stone", "#9e9883", roughness=0.85),
@@ -127,42 +127,61 @@ def voxels(bm, layers, below_ground=0):
 def build_head(bm):
     voxels(bm, ["""
         .##.
+        .##.
+        .##.
+        .##.
+        ""","""
+        .ee.
         ####
         ####
         .##.
         """, """
         ....
-        e##e
+        .ee.
         .##.
         .##.
-        """, """
-        ....
-        ....
-        *..*
-        ....
         """])
 
 
 def build_straight(bm):
     voxels(bm, ["""
+        *##*
         .##.
         .##.
+        *##*
+        """,
+        """
+        *##*
         .##.
         .##.
-        """, """
+        *##*
+        """,
+        """
+        .o..
         ....
-        .*..
         ....
-        .*..
+        ..o.
         """])
 
 
 def build_turn(bm):
     voxels(bm, ["""
-        ....
+        *...
         .###
         .###
         .##.
+        """,
+        """
+        *...
+        .###
+        .###
+        .##.
+        """,
+        """
+        ....
+        .o..
+        ....
+        ....
         """])
 
 
@@ -170,9 +189,14 @@ def build_tail(bm):
     voxels(bm, ["""
         .##.
         .##.
-        ..#.
-        ..o.
-        """])
+        .##.
+        .ee.
+        """, """
+        .##.
+        .##.
+        .ee.
+        ....
+        """,])
 
 
 def build_floor(bm):
