@@ -110,13 +110,7 @@ func _center(cell: Vector2i) -> Vector3:
 
 
 func _draw_food_dis() -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(0.6, 0.2, 0.4)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("ff7855")
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mesh.material = material
-	food_object.mesh = mesh
+	food_object.mesh = meshes["food"]
 	add_child(food_object)
 
 	var hud := CanvasLayer.new()
