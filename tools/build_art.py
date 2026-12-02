@@ -89,14 +89,14 @@ def srgb(hex_code):
 def make_materials():
     """One material per voxel character. Runs after reset_scene(), which would erase them."""
     PALETTE.update({
-        "#": pbr_material("Scales", "#FCFF7A", metallic=0.2, roughness=0.45),
-        "*": pbr_material("Gold", "#f2bf3a", metallic=1.0, roughness=0.3),
-        "e": pbr_material("Eye", "#ffb22e", emission="#ffa21a", strength=4.0),
-        "o": pbr_material("Ember", "#ff6a1a", emission="#ff4a08", strength=3.0),
+        "#": pbr_material("Scales", "#7B8080", metallic=0.2, roughness=0.45),
+        "*": pbr_material("Gold", "#61099C", metallic=1.0, roughness=0.3),
+        "e": pbr_material("Eye", "#0077ff", emission="#0077ff", strength=4.0),
+        "o": pbr_material("Ember", "#670992", emission="#670992", strength=3.0),
         "s": pbr_material("Stone", "#9e9883", roughness=0.85),
         "t": pbr_material("Moss", "#6f8558", roughness=0.9),
         "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
-        "f": pbr_material("food", "#E6E6FA", roughness=0.9),
+        "f": pbr_material("food", "#E4E705", roughness=0.9),
     })
 
 
@@ -204,7 +204,6 @@ PIECES = {  # the dragon kit; the game finds each mesh by these names
     "straight": build_straight,
     "turn": build_turn,
     "tail": build_tail,
-    "food": build_food,
 }
 TILES = {  # one entry per kind in core/board.gd's TILES; a new kind is one builder and one line
     "floor": build_floor,

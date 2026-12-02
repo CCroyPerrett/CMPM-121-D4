@@ -10,8 +10,9 @@ var random
 func _init(grid_size: Vector2i, foodseed: int) -> void:
 	@warning_ignore("integer_division")  # the middle cell, rounded down, on purpose
 	boardsize = grid_size
-	random = RandomNumberGenerator.new();    
+	random = RandomNumberGenerator.new()
 	random.seed = foodseed
+
 
 ## Advance one cell, taking the next queued turn first. Wrapping around the grid is a
 ## placeholder: once Session ends the run at solid tiles, the dragon never reaches an edge.
@@ -19,4 +20,3 @@ func _init(grid_size: Vector2i, foodseed: int) -> void:
 
 func move() -> void:
 	position = (random.randi() % boardsize)
-	
