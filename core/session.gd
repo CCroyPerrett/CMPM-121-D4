@@ -25,8 +25,14 @@ func _init(grid_size: Vector2i, rand_seed := 121) -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> void:
+	if dragon.lost:
+		return
 	var prev_tail: Vector2i = dragon.body.back()
 	dragon.tick()
+	if board.is_solid(dragon.body[0]):
+		print("GAME OVER: You lost :3")
+		dragon.lost = true
+		return
 	if dragon.body[0].x == food.position.x && dragon.body[0].y == food.position.y:
 		dragon.body.append(prev_tail)
 		score += 1

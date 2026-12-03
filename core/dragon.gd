@@ -28,25 +28,15 @@ func turn(direction: Vector2i) -> void:
 	_turns.append(direction)
 
 
-## Advance one cell, taking the next queued turn first. Wrapping around the grid is a
-## placeholder: once Session ends the run at solid tiles, the dragon never reaches an edge.
 func tick() -> void:
+	if lost:
+		return
 	if not _turns.is_empty():
 		heading = _turns.pop_front()
-	##if you run into a body part the game is lost
 	for bodypart in body:
 		if bodypart == body[0] + heading:
-			print("game lost!")
+			print("GAME OVER: You lost :3")
 			lost = true
-	##if you run into an edge the game is lost
-	if (
-		(body[0] + heading).x == 0
-		|| (body[0] + heading).y == 0
-		|| (body[0] + heading).x == size.x - 1
-		|| (body[0] + heading).x == size.y - 1
-	):
-		print("game lost!")
-		lost = true
 	if lost == false:
 		var head := body[0] + heading
 		body.push_front(Vector2i(posmod(head.x, size.x), posmod(head.y, size.y)))

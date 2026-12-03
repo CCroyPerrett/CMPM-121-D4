@@ -93,10 +93,10 @@ def make_materials():
         "*": pbr_material("Gold", "#670992", metallic=0.2, roughness=0.45),
         "e": pbr_material("Eye", "#0077ff", emission="#0077ff", strength=4.0),
         "o": pbr_material("Ember", "#670992", emission="#670992", strength=3.0),
-        "s": pbr_material("Stone", "#9e9883", roughness=0.85),
-        "t": pbr_material("Moss", "#6f8558", roughness=0.9),
-        "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
-        "f": pbr_material("food", "#E4E705",emission="#E4E705", strength=3.0),
+        "s": pbr_material("Stone", "#000000", roughness=0.85),
+        "t": pbr_material("Moss", "#0077ff", emission="#0077ff", strength=2.0),
+        "w": pbr_material("Brick", "#6b4d3d", metallic=0.9, roughness=0.9),
+        "f": pbr_material("food", "#E4E705", emission="#E4E705", strength=3.0),
     })
 
 
