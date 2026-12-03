@@ -36,7 +36,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
 			session.dragon.turn(DIRECTIONS[action])
+	if (
+		event is InputEventKey
+		and event.pressed
+		and not event.echo
+		and event.keycode == KEY_R
+		and session.dragon.lost
+	):
+		_reset()
 
+func _reset() -> void:
+	session.reset()
+	_clock = 0.0
+	gameover_label.text = ""
+	_draw_dragon()
+	_draw_food()
 
 func _process(delta: float) -> void:
 	_clock += delta
@@ -122,7 +136,7 @@ func _draw_food_dis() -> void:
 
 
 func draw_lose_screen() -> void:
-	gameover_label.text = "GAME OVER: You Lost :3"
+	gameover_label.text = "GAME OVER: You Lost :3 \n Press R to reset!"
 
 
 func instantiate_lose_screen() -> void:

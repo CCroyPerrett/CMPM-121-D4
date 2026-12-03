@@ -9,17 +9,26 @@ var dragon: Dragon
 var food: Food
 var score := 0
 var _rng := RandomNumberGenerator.new()
+var _grid_size: Vector2i
+var _seed: int
 
 
 func _init(grid_size: Vector2i, rand_seed := 121) -> void:
-	board = Board.bordered(grid_size)
-	dragon = Dragon.new(grid_size)
-	food = Food.new(grid_size, 4)
-	food.position.x = 2
-	food.position.y = 2
-	_rng.seed = rand_seed
-	_spawn_food()
+	_grid_size = grid_size
+	_seed = rand_seed
+	_start()
 
+func reset(new_seed := -1) -> void:
+	_seed = new_seed if new_seed >= 0 else randi()
+	_start()
+
+func _start() -> void:
+	board = Board.bordered(_grid_size)
+	dragon = Dragon.new(_grid_size)
+	food = Food.new(_grid_size, 4)
+	score = 0
+	_rng.seed = _seed
+	_spawn_food()
 
 ## One step of the rules. TODO for D4: food, growth, and collisions with the dragon's
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
@@ -30,7 +39,7 @@ func tick() -> void:
 	var prev_tail: Vector2i = dragon.body.back()
 	dragon.tick()
 	if board.is_solid(dragon.body[0]):
-		print("GAME OVER: You lost :3")
+		print("GAME OVER: You lost :3 \n Press R to reset!")
 		dragon.lost = true
 		return
 	if dragon.body[0].x == food.position.x && dragon.body[0].y == food.position.y:
