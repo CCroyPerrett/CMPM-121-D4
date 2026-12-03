@@ -45,12 +45,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		_reset()
 
+
 func _reset() -> void:
 	session.reset()
 	_clock = 0.0
 	gameover_label.text = ""
 	_draw_dragon()
 	_draw_food()
+
 
 func _process(delta: float) -> void:
 	_clock += delta

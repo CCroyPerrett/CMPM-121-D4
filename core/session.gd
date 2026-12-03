@@ -18,9 +18,11 @@ func _init(grid_size: Vector2i, rand_seed := 121) -> void:
 	_seed = rand_seed
 	_start()
 
+
 func reset(new_seed := -1) -> void:
 	_seed = new_seed if new_seed >= 0 else randi()
 	_start()
+
 
 func _start() -> void:
 	board = Board.bordered(_grid_size)
@@ -29,6 +31,7 @@ func _start() -> void:
 	score = 0
 	_rng.seed = _seed
 	_spawn_food()
+
 
 ## One step of the rules. TODO for D4: food, growth, and collisions with the dragon's
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
