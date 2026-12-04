@@ -14,7 +14,8 @@ const DIRECTIONS := {
 
 var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
-var segments: Array[MeshInstance3D] = []
+var playersegments: Array[MeshInstance3D] = []
+var rivalsegments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var food_object := MeshInstance3D.new()
 var point_label := Label.new()
@@ -51,32 +52,19 @@ func _reset() -> void:
 	_clock = 0.0
 	gameover_label.text = ""
 	_draw_dragon()
+	_draw_rival()
 	_draw_food()
 
-
+var switch = false;
 func _process(delta: float) -> void:
 	_clock += delta
 	while _clock >= TICK_SECONDS:
 		_clock -= TICK_SECONDS
 		session.tick()
-		_draw_dragon()
 		_draw_food()
-		print(
-			(
-				"food dot position is: x: "
-				+ str(session.food.position.x)
-				+ ", y: "
-				+ str(session.food.position.y)
-			)
-		)
-		print(
-			(
-				"snake position is: x: "
-				+ str(session.dragon.body[0].x)
-				+ ", y: "
-				+ str(session.dragon.body[0].y)
-			)
-		)
+		_draw_rival()
+		_draw_dragon()
+		
 		if session.dragon.lost:
 			draw_lose_screen()
 	_follow(delta)
@@ -98,15 +86,37 @@ func _follow(delta: float) -> void:
 
 func _draw_dragon() -> void:
 	var body := session.dragon.body
-	while segments.size() < body.size():
+	while playersegments.size() < body.size():
 		var segment := MeshInstance3D.new()
 		add_child(segment)
-		segments.append(segment)
+		playersegments.append(segment)
 	var placed := Kit.layout(body)
-	for i in segments.size():
-		var segment := segments[i]
+	for i in playersegments.size():
+		var segment := playersegments[i]
 		segment.visible = i < body.size()
 		if not segment.visible:
+			continue
+		var cell := body[i]
+		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]
+		segment.position = _center(cell)
+		segment.rotation.y = placed[i][1] * PI / 2
+
+func _draw_rival() -> void:
+	##print("drawing rival now")
+	var body := session.rival.body
+	while rivalsegments.size() < body.size():
+		var segment := MeshInstance3D.new()
+		add_child(segment)
+		rivalsegments.append(segment)
+	var placed := Kit.layout(body)
+	for i in rivalsegments.size():
+		var segment := rivalsegments[i]
+		segment.visible = i < body.size()
+		##print("rival dead in main is: " + str(session.rival.dead))
+		if session.rival.dead:
+			segment.visible = false;
+		if not segment.visible:
+			##print("rival is dead: continue")
 			continue
 		var cell := body[i]
 		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]

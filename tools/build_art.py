@@ -90,7 +90,8 @@ def make_materials():
     """One material per voxel character. Runs after reset_scene(), which would erase them."""
     PALETTE.update({
         "#": pbr_material("Scales", "#FCFCFC", metallic=0.9, roughness=0.1),
-        "*": pbr_material("Gold", "#670992", metallic=0.2, roughness=0.45),
+        "*": pbr_material("MainCharDetail", "#670992", metallic=0.2, roughness=0.45),
+        "r": pbr_material("RivalDetail", "#E6E315", metallic=0.2, roughness=0.45),
         "e": pbr_material("Eye", "#0077ff", emission="#0077ff", strength=4.0),
         "o": pbr_material("Ember", "#670992", emission="#670992", strength=3.0),
         "s": pbr_material("Stone", "#000000", roughness=0.85),
@@ -198,6 +199,80 @@ def build_tail(bm):
         ....
         """,])
 
+def build_rival_head(bm):
+    voxels(bm, ["""
+        .##.
+        .##.
+        .##.
+        .##.
+        ""","""
+        .ee.
+        ####
+        ####
+        .##.
+        """, """
+        ....
+        .ee.
+        .##.
+        .##.
+        """])
+
+
+def build_rival_straight(bm):
+    voxels(bm, ["""
+        r##r
+        .##.
+        .##.
+        r##r
+        """,
+        """
+        r##r
+        .##.
+        .##.
+        r##r
+        """,
+        """
+        .o..
+        ....
+        ....
+        ..o.
+        """])
+
+
+def build_rival_turn(bm):
+    voxels(bm, ["""
+        r...
+        .###
+        .###
+        .##.
+        """,
+        """
+        r...
+        .###
+        .###
+        .##.
+        """,
+        """
+        ....
+        .o..
+        ....
+        ....
+        """])
+
+
+def build_rival_tail(bm):
+    voxels(bm, ["""
+        .##.
+        .##.
+        .##.
+        .ee.
+        """, """
+        .##.
+        .##.
+        .ee.
+        ....
+        """,])
+
 
 def build_floor(bm):
     voxels(bm, ["""
@@ -238,6 +313,10 @@ PIECES = {  # the dragon kit; the game finds each mesh by these names
     "straight": build_straight,
     "turn": build_turn,
     "tail": build_tail,
+    "rivalhead": build_rival_head,
+    "rivalstraight": build_rival_straight,
+    "rivalturn": build_rival_turn,
+    "rivaltail": build_rival_tail,
 }
 TILES = {  # one entry per kind in core/board.gd's TILES; a new kind is one builder and one line
     "floor": build_floor,

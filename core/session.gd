@@ -6,11 +6,13 @@ extends RefCounted
 
 var board: Board
 var dragon: Dragon
+var rival: Rival
 var food: Food
 var score := 0
 var _rng := RandomNumberGenerator.new()
 var _grid_size: Vector2i
 var _seed: int
+var drawrival: bool
 
 
 func _init(grid_size: Vector2i, rand_seed := 121) -> void:
@@ -27,6 +29,7 @@ func reset(new_seed := -1) -> void:
 func _start() -> void:
 	board = Board.bordered(_grid_size)
 	dragon = Dragon.new(_grid_size)
+	rival = Rival.new(_grid_size)
 	food = Food.new(_grid_size, 4)
 	score = 0
 	_rng.seed = _seed
@@ -41,6 +44,10 @@ func tick() -> void:
 		return
 	var prev_tail: Vector2i = dragon.body.back()
 	dragon.tick()
+
+	if(dragon.checkcollision(rival.body) && rival.dead != true):
+		dragon.lost = true;
+
 	if board.is_solid(dragon.body[0]):
 		print("GAME OVER: You lost :3 \n Press R to reset!")
 		dragon.lost = true
@@ -50,9 +57,15 @@ func tick() -> void:
 		score += 1
 		_spawn_food()
 
+	rival.tick()
+	if(rival.checkcollision(dragon.body)):
+		rival.dead = true;
+	if(dragon.body[0] == rival.body[0]):
+		dragon.lost = true
+
 
 func _spawn_food() -> void:
-	print("spawning food")
+	##print("spawning food")
 	var open_cells: Array[Vector2i] = []
 	for y in board.size.y:
 		for x in board.size.x:
