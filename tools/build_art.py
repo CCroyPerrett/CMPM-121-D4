@@ -199,6 +199,13 @@ def build_tail(bm):
         ....
         """,])
 
+def build_explosion(bm):
+    voxels(bm, ["""
+        rrr
+        rrr
+        rrr
+        """,])
+
 def build_rival_head(bm):
     voxels(bm, ["""
         .##.
@@ -317,6 +324,7 @@ PIECES = {  # the dragon kit; the game finds each mesh by these names
     "rivalstraight": build_rival_straight,
     "rivalturn": build_rival_turn,
     "rivaltail": build_rival_tail,
+    "explosion": build_explosion
 }
 TILES = {  # one entry per kind in core/board.gd's TILES; a new kind is one builder and one line
     "floor": build_floor,

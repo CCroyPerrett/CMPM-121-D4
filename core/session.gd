@@ -60,6 +60,7 @@ func tick() -> void:
 	rival.tick()
 	if(rival.checkcollision(dragon.body)):
 		rival.dead = true;
+		rival.justdied = true;
 	if(dragon.body[0] == rival.body[0]):
 		dragon.lost = true
 

@@ -113,13 +113,17 @@ func _draw_rival() -> void:
 		var segment := rivalsegments[i]
 		segment.visible = i < body.size()
 		##print("rival dead in main is: " + str(session.rival.dead))
-		if session.rival.dead:
+		if session.rival.dead && (session.rival.justdied == false):
 			segment.visible = false;
 		if not segment.visible:
 			##print("rival is dead: continue")
 			continue
 		var cell := body[i]
 		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]
+		if(session.rival.justdied):
+			print("exploding now");
+			segment.mesh = meshes[Kit.Piece.keys()[4].to_lower()]
+			session.rival.justdied = false;
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
 

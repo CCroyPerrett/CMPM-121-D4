@@ -9,11 +9,12 @@ var body: Array[Vector2i] = []  # head first
 var heading := Vector2i.RIGHT
 var dead: bool;
 var _turns: Array[Vector2i] = []  # turns wait here until the next tick (Command)
-
+var justdied: bool
 
 func _init(grid_size: Vector2i, length := 4) -> void:
 	size = grid_size
 	dead = false;
+	justdied = false;
 	@warning_ignore("integer_division")  # the middle cell, rounded down, on purpose
 	var start := (grid_size / 5)
 	for i in length:

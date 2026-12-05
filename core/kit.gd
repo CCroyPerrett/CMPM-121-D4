@@ -3,7 +3,7 @@
 class_name Kit
 extends RefCounted
 
-enum Piece { HEAD, STRAIGHT, TURN, TAIL }
+enum Piece { HEAD, STRAIGHT, TURN, TAIL, EXPLOSION }
 
 ## The sides each piece connects to, as modeled (unrotated) in tools/build_art.py.
 const OPENINGS := {
