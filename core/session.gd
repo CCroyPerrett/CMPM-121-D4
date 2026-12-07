@@ -13,6 +13,12 @@ var _rng := RandomNumberGenerator.new()
 var _grid_size: Vector2i
 var _seed: int
 var drawrival: bool
+var slain: int
+var time_since_rival_death = 0;
+
+#var boomsound = preload("res://core/sounds/boom.wav")
+
+##var boom_sfx: AudioStreamPlayer = boomsound
 
 
 func _init(grid_size: Vector2i, rand_seed := 121) -> void:
@@ -32,6 +38,7 @@ func _start() -> void:
 	rival = Rival.new(_grid_size)
 	food = Food.new(_grid_size, 4)
 	score = 0
+	slain = 0
 	_rng.seed = _seed
 	_spawn_food()
 
@@ -57,12 +64,31 @@ func tick() -> void:
 		score += 1
 		_spawn_food()
 
+	# if rival has been dead a while, spawn a new one
+	if(rival.dead):
+		time_since_rival_death += 1
+		if(time_since_rival_death > 4):
+			_spawn_new_rival()
+
 	rival.tick()
-	if(rival.checkcollision(dragon.body)):
+
+	# kill rival if it runs into player
+	if(rival.checkcollision(dragon.body) && rival.dead == false):
 		rival.dead = true;
 		rival.justdied = true;
+		slain += 1;
+		time_since_rival_death = 0;
+
+		#boom_sfx.play();
+
 	if(dragon.body[0] == rival.body[0]):
 		dragon.lost = true
+
+	#turns the enemy
+	if(randf() < 0.05):
+		var turndir = randi_range(0,3);
+		var directions = [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
+		rival.turn(directions[turndir])
 
 
 func _spawn_food() -> void:
@@ -76,3 +102,6 @@ func _spawn_food() -> void:
 	food.position = Vector2i(-1, -1)
 	if not open_cells.is_empty():
 		food.position = open_cells[_rng.randi_range(0, open_cells.size() - 1)]
+
+func _spawn_new_rival() -> void:
+	rival = Rival.new(_grid_size)

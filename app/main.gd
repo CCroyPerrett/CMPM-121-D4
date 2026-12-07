@@ -2,7 +2,7 @@
 ## It never decides rules: those live in core/session.gd.
 extends Node3D
 
-const GRID := Vector2i(48, 48)  # your call: bigger grids make the dragon feel finer
+const GRID := Vector2i(32, 32)  # your call: bigger grids make the dragon feel finer
 const TICK_SECONDS := 0.1
 const CAMERA_OFFSET := Vector3(0, 11, 7.5)  # above and behind the head
 const DIRECTIONS := {
@@ -20,6 +20,7 @@ var camera := Camera3D.new()
 var food_object := MeshInstance3D.new()
 var point_label := Label.new()
 var gameover_label := Label.new()
+var kills_label := Label.new()
 var _clock := 0.0
 
 
@@ -65,6 +66,8 @@ func _process(delta: float) -> void:
 		_draw_rival()
 		_draw_dragon()
 		
+		kills_label.text = "Rivals Slain: %d" % session.slain
+
 		if session.dragon.lost:
 			draw_lose_screen()
 	_follow(delta)
@@ -122,7 +125,7 @@ func _draw_rival() -> void:
 		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]
 		if(session.rival.justdied):
 			print("exploding now");
-			segment.mesh = meshes[Kit.Piece.keys()[4].to_lower()]
+			##segment.mesh = meshes[Kit.Piece.keys()[4].to_lower()]
 			session.rival.justdied = false;
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
@@ -132,7 +135,7 @@ func _draw_food() -> void:
 	var cell := session.food.position
 	food_object.visible = not session.board.is_solid(cell)
 	food_object.position = _center(cell) + Vector3.UP * 0.35
-	point_label.text = "Score: %d" % session.score
+	point_label.text = "Prey Consumed: %d" % session.score
 
 
 func _center(cell: Vector2i) -> Vector3:
@@ -149,6 +152,11 @@ func _draw_food_dis() -> void:
 	point_label.position = Vector2(16, 12)
 	point_label.add_theme_font_size_override("font_size", 22)
 	point_label.add_theme_constant_override("outline_size", 8)
+
+	hud.add_child(kills_label)
+	kills_label.position = Vector2(16, 36)
+	kills_label.add_theme_font_size_override("font_size", 22)
+	kills_label.add_theme_constant_override("outline_size", 8)
 
 
 func draw_lose_screen() -> void:

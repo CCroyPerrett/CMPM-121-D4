@@ -16,7 +16,15 @@ func _init(grid_size: Vector2i, length := 4) -> void:
 	dead = false;
 	justdied = false;
 	@warning_ignore("integer_division")  # the middle cell, rounded down, on purpose
-	var start := (grid_size / 5)
+
+	var start : Vector2i
+	if randf() < 0.5:
+		start = Vector2i(0,randi_range(0,grid_size.y-1))
+		heading = Vector2i.RIGHT
+	else:
+		start = Vector2i(randi_range(0,grid_size.x-1),0)
+		heading = Vector2i.DOWN
+
 	for i in length:
 		body.append(start - heading * i)
 
