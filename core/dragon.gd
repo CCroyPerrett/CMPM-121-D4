@@ -42,6 +42,7 @@ func tick() -> void:
 		body.push_front(Vector2i(posmod(head.x, size.x), posmod(head.y, size.y)))
 		body.pop_back()
 
+
 func checkcollision(otherbody: Array[Vector2i]) -> bool:
 	for bodypart in otherbody:
 		if bodypart == body[0] + heading:
