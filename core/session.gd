@@ -4,6 +4,7 @@
 class_name Session
 extends RefCounted
 
+
 var board: Board
 var dragon: Dragon
 var rival: Rival
@@ -16,8 +17,7 @@ var drawrival: bool
 var slain: int
 var time_since_rival_death = 0;
 
-#var boomsound = preload("res://core/sounds/boom.wav")
-
+##var boomsound = preload("res://core/sounds/boom.wav")
 ##var boom_sfx: AudioStreamPlayer = boomsound
 
 
@@ -79,6 +79,7 @@ func tick() -> void:
 		slain += 1;
 		time_since_rival_death = 0;
 
+		##boom_sfx.steam = boom_sfx
 		#boom_sfx.play();
 
 	if(dragon.body[0] == rival.body[0]):
