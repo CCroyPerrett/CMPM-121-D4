@@ -7,22 +7,23 @@ const MAX_QUEUED_TURNS := 2
 var size: Vector2i
 var body: Array[Vector2i] = []  # head first
 var heading := Vector2i.RIGHT
-var dead: bool;
-var _turns: Array[Vector2i] = []  # turns wait here until the next tick (Command)
+var dead: bool
 var justdied: bool
+var _turns: Array[Vector2i] = []  # turns wait here until the next tick (Command)
+
 
 func _init(grid_size: Vector2i, length := 4) -> void:
 	size = grid_size
-	dead = false;
-	justdied = false;
+	dead = false
+	justdied = false
 	@warning_ignore("integer_division")  # the middle cell, rounded down, on purpose
 
-	var start : Vector2i
+	var start: Vector2i
 	if randf() < 0.5:
-		start = Vector2i(0,randi_range(0,grid_size.y-1))
+		start = Vector2i(0, randi_range(0, grid_size.y - 1))
 		heading = Vector2i.RIGHT
 	else:
-		start = Vector2i(randi_range(0,grid_size.x-1),0)
+		start = Vector2i(randi_range(0, grid_size.x - 1), 0)
 		heading = Vector2i.DOWN
 
 	for i in length:
@@ -52,6 +53,7 @@ func tick() -> void:
 		var head := body[0] + heading
 		body.push_front(Vector2i(posmod(head.x, size.x), posmod(head.y, size.y)))
 		body.pop_back()
+
 
 func checkcollision(otherbody: Array[Vector2i]) -> bool:
 	for bodypart in otherbody:

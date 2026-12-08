@@ -21,6 +21,7 @@ var food_object := MeshInstance3D.new()
 var point_label := Label.new()
 var gameover_label := Label.new()
 var kills_label := Label.new()
+var switch = false
 var _clock := 0.0
 
 
@@ -56,7 +57,7 @@ func _reset() -> void:
 	_draw_rival()
 	_draw_food()
 
-var switch = false;
+
 func _process(delta: float) -> void:
 	_clock += delta
 	while _clock >= TICK_SECONDS:
@@ -65,7 +66,7 @@ func _process(delta: float) -> void:
 		_draw_food()
 		_draw_rival()
 		_draw_dragon()
-		
+
 		kills_label.text = "Rivals Slain: %d" % session.slain
 
 		if session.dragon.lost:
@@ -104,6 +105,7 @@ func _draw_dragon() -> void:
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
 
+
 func _draw_rival() -> void:
 	##print("drawing rival now")
 	var body := session.rival.body
@@ -117,16 +119,16 @@ func _draw_rival() -> void:
 		segment.visible = i < body.size()
 		##print("rival dead in main is: " + str(session.rival.dead))
 		if session.rival.dead && (session.rival.justdied == false):
-			segment.visible = false;
+			segment.visible = false
 		if not segment.visible:
 			##print("rival is dead: continue")
 			continue
 		var cell := body[i]
 		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]
-		if(session.rival.justdied):
-			print("exploding now");
+		if session.rival.justdied:
+			print("exploding now")
 			##segment.mesh = meshes[Kit.Piece.keys()[4].to_lower()]
-			session.rival.justdied = false;
+			session.rival.justdied = false
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
 
